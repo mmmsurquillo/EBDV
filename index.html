@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBDV 2026 Surquillo</title>
+    <style>
+        /* Eliminamos los márgenes del cuerpo y aseguramos que ocupe todo el alto */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Evita doble scroll si el script ya tiene uno */
+        }
+
+        /* El contenedor y el iframe se expanden al máximo */
+        .contenedor-full {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block; /* Elimina espacio extra debajo del iframe */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-full">
+        <iframe 
+            src="TU_URL_DE_EJECUCION_AQUÍ" 
+            allow="geolocation; microphone; camera; clipboard-write">
+        </iframe>
+    </div>
+
+</body>
+</html>
