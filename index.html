@@ -3,42 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EBDV 2026 Surquillo</title>
+    <title>EBDV - Cargando Felicidad</title>
     <style>
-        /* Eliminamos los márgenes del cuerpo y aseguramos que ocupe todo el alto */
-        body, html {
+        /* === RESET Y VARIABLES TEMÁTICA INFANTIL === */
+        :root {
+            --bg-color: #e0f2fe; /* Azul cielo muy claro */
+            --text-color: #0369a1; /* Azul profundo para lectura */
+            --primary-color: #f59e0b; /* Naranja sol */
+            --secondary-color: #10b981; /* Verde divertido */
+            --transition-speed: 0.8s;
+        }
+
+        * {
             margin: 0;
             padding: 0;
-            height: 100%;
-            width: 100%;
-            overflow: hidden; /* Evita doble scroll si el script ya tiene uno */
+            box-sizing: border-box;
         }
 
-        /* El contenedor y el iframe se expanden al máximo */
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+            overflow: hidden;
+            background-color: var(--bg-color);
+        }
+
+        /* === CONTENEDOR DEL IFRAME === */
         .contenedor-full {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
         }
 
-        iframe {
+        .contenedor-full iframe {
             width: 100%;
             height: 100%;
             border: none;
-            display: block; /* Elimina espacio extra debajo del iframe */
+        }
+
+        /* === PANTALLA DE CARGA (LOADER) === */
+        #pantalla-carga {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+        }
+
+        #pantalla-carga.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* === ÓRBITA DE AVENTURA === */
+        .escena-carga {
+            width: 220px;
+            height: 220px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* El Sol central */
+        .centro-sol {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            z-index: 2;
+        }
+
+        /* Contenedor que rota */
+        .orbita {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: girar-orbita 4s linear infinite;
+        }
+
+        /* Estilo base para los elementos que giran */
+        .objeto-giratorio {
+            position: absolute;
+            font-size: 45px;
+            user-select: none;
+        }
+
+        /* Posicionamos el barco arriba */
+        .barco {
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-45deg);
+            animation: balanceo-barco 0.8s ease-in-out infinite alternate;
+        }
+
+        /* Posicionamos la mochila abajo */
+        .mochila {
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(15deg);
+            animation: salto-mochila 0.6s ease-in-out infinite alternate;
+        }
+
+        /* Textos */
+        .contenedor-texto {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .texto-principal {
+            color: var(--text-color);
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px white;
+        }
+
+        .texto-secundario {
+            color: #ef4444; /* Rojo divertido */
+            font-size: 1.3rem;
+            font-weight: bold;
+            min-height: 1.5em;
+            transition: opacity 0.3s;
+        }
+
+        /* === ANIMACIONES === */
+        @keyframes girar-orbita {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes balanceo-barco {
+            from { transform: translateX(-50%) rotate(-60deg); }
+            to { transform: translateX(-50%) rotate(-30deg); }
+        }
+
+        @keyframes salto-mochila {
+            from { transform: translateX(-50%) translateY(0) scale(1); }
+            to { transform: translateX(-50%) translateY(-15px) scale(1.1); }
+        }
+
+        /* Efecto de nubes de fondo */
+        .nube {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.7;
+            z-index: 1;
+            animation: flotar-nube 10s linear infinite;
+        }
+
+        @keyframes flotar-nube {
+            0% { transform: translateX(-20px); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(-20px); }
         }
     </style>
 </head>
 <body>
 
+    <!-- Pantalla de carga (Loader) -->
+    <div id="pantalla-carga">
+        <div class="nube" style="width: 100px; height: 40px; top: 10%; left: 10%;"></div>
+        <div class="nube" style="width: 150px; height: 50px; top: 20%; right: 15%;"></div>
+        <div class="nube" style="width: 120px; height: 45px; bottom: 20%; left: 15%;"></div>
+
+        <div class="escena-carga">
+            <div class="centro-sol">☀️</div>
+            <div class="orbita">
+                <div class="objeto-giratorio barco">🚢</div>
+                <div class="objeto-giratorio mochila">🎒</div>
+            </div>
+        </div>
+        
+        <div class="contenedor-texto">
+            <div class="texto-principal">Cargando la felicidad...</div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal del Iframe -->
     <div class="contenedor-full">
         <iframe 
+            id="mi-iframe"
             src="https://script.google.com/macros/s/AKfycbyMQChowRdR95RrCmvxmYsttNon4n1W-iihdD7jFLSVdCx_p5flxljy-oBbotU2nbuV8Q/exec" 
-            allow="geolocation; microphone; camera; clipboard-write">
+            allow="geolocation; microphone; camera; clipboard-write"
+            title="EBDV - Contenido">
         </iframe>
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const iframe = document.getElementById('mi-iframe');
+            const pantallaCarga = document.getElementById('pantalla-carga');
+            const txtSorpresa = document.getElementById('texto-sorpresa');
+
+            // Lista de mensajes divertidos que van cambiando
+            const mensajes = [
+                "¡Ahí viene mi sorpresa!",
+                "¡Casi listo para jugar!",
+                "¡Prepara tu mochila!",
+                "¡Navegando hacia la diversión!",
+                "¡Tres, dos, uno...!",
+                "¡Sonríe, ya casi llegamos!"
+            ];
+            
+            let index = 0;
+            const intervaloMensajes = setInterval(() => {
+                index = (index + 1) % mensajes.length;
+                txtSorpresa.style.opacity = 0;
+                setTimeout(() => {
+                    txtSorpresa.innerText = mensajes[index];
+                    txtSorpresa.style.opacity = 1;
+                }, 300);
+            }, 2500);
+
+            const ocultarLoader = () => {
+                clearInterval(intervaloMensajes);
+                pantallaCarga.classList.add('oculto');
+            };
+
+            // Detectar carga del iframe
+            iframe.addEventListener('load', ocultarLoader);
+
+            // Timeout de seguridad de 12 segundos
+            setTimeout(() => {
+                if (!pantallaCarga.classList.contains('oculto')) {
+                    ocultarLoader();
+                }
+            }, 12000);
+        });
+    </script>
 </body>
 </html>
