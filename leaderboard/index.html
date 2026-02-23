@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Seguro | Conferencia 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teens-bg-main: #0B307D;
+            --teens-primary: #F2D54E;
+            --teens-secondary: #D93B3B;
+            --teens-accent-1: #4EB5F2;
+            --teens-accent-2: #A8E6F2;
+            --teens-card-bg: rgba(28, 74, 158, 0.7);
+            --teens-sand: #C79A5B;
+            --white: #ffffff;
+            --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--teens-bg-main);
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        /* Fondo Marino Profundo */
+        .ocean-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1646a5 0%, #0b307d 100%);
+            z-index: -2;
+        }
+
+        /* Olas Animadas */
+        .waves-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .wave {
+            background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg') repeat-x;
+            position: absolute;
+            width: 6400px;
+            height: 198px;
+            bottom: 0;
+            animation: wave-move 20s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+            opacity: 0.3;
+        }
+
+        .wave:nth-of-type(2) {
+            bottom: 10px;
+            animation: wave-move 15s cubic-bezier(0.36, 0.45, 0.63, 0.53) -2s infinite;
+            opacity: 0.15;
+        }
+
+        @keyframes wave-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-1600px); }
+        }
+
+        /* Burbujas */
+        .bubble {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            bottom: -100px;
+            animation: float-up 12s infinite ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Estilo de Tarjetas Glassmorphism */
+        .glass-card {
+            background: var(--teens-card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--teens-accent-1);
+            background: rgba(28, 74, 158, 0.85);
+        }
+
+        /* Títulos */
+        .title-main {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.1em;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            background: linear-gradient(to bottom, #fff 40%, var(--teens-accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Botones Pro */
+        .nav-button {
+            position: relative;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-teens {
+            background: var(--teens-primary);
+            color: var(--teens-bg-main);
+        }
+
+        .btn-teens:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(242, 213, 78, 0.3);
+        }
+
+        .btn-pre {
+            background: var(--teens-secondary);
+            color: #fff;
+        }
+
+        .btn-pre:hover {
+            background: #f14a4a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(217, 59, 59, 0.3);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ocean-bg"></div>
+    <div class="waves-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 animate-fade-in">
+            <h1 class="title-main text-6xl md:text-8xl mb-2">PUERTO SEGURO</h1>
+            <div class="flex items-center justify-center gap-4">
+                <span class="h-[2px] w-8 bg-teens-accent-1"></span>
+                <p class="font-extrabold tracking-[0.3em] text-teens-accent-2 text-sm md:text-lg uppercase">
+                    Conferencia para Adolescentes
+                </p>
+                <span class="h-[2px] w-8 bg-teens-accent-1"></span>
+            </div>
+        </header>
+
+        <!-- Secciones -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl">
+            
+            <!-- Card Adolescentes -->
+            <div class="glass-card p-10 flex flex-col items-center text-center">
+                <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-black mb-8 tracking-tight">ADOLESCENTES</h2>
+                <div class="flex flex-col gap-4 w-full">
+                    <a href="adolescentes-mujeres.html" class="nav-button btn-teens group">
+                        <span>Leaderboard Mujeres</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                    <a href="adolescentes-varones.html" class="nav-button btn-pre group">
+                        <span>Leaderboard Varones</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card Preadolescentes -->
+            <div class="glass-card p-10 flex flex-col items-center text-center">
+                <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-black mb-8 tracking-tight">PRE-ADOLESCENTES</h2>
+                <div class="flex flex-col gap-4 w-full">
+                    <a href="pre-adolescentes-mujeres.html" class="nav-button btn-teens group">
+                        <span>Leaderboard Mujeres</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                    <a href="pre-adolescentes-varones.html" class="nav-button btn-pre group">
+                        <span>Leaderboard Varones</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center">
+            <p class="text-white/40 text-xs font-bold uppercase tracking-[0.4em]">
+                EBDV • 2026 • MMM Surquillo
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Sistema de partículas de burbujas mejorado
+        function initBubbles() {
+            const container = document.body;
+            const bubbleCount = 15;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                createBubble(container);
+            }
+        }
+
+        function createBubble(container) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            const size = Math.random() * 60 + 20 + 'px';
+            const left = Math.random() * 100 + '%';
+            const duration = Math.random() * 8 + 10 + 's';
+            const delay = Math.random() * 5 + 's';
+            
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = left;
+            bubble.style.animationDuration = duration;
+            bubble.style.animationDelay = delay;
+            
+            container.appendChild(bubble);
+            
+            // Reposicionar al terminar la animación
+            bubble.addEventListener('animationiteration', () => {
+                bubble.style.left = Math.random() * 100 + '%';
+            });
+        }
+
+        window.onload = initBubbles;
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adolescentes Varones</title>
+    <style>
+        /* === RESET Y VARIABLES === */
+        :root {
+            --bg-color: #0f172a; /* Fondo oscuro moderno */
+            --text-color: #f8fafc;
+            --primary-color: #3b82f6; /* Azul brillante */
+            --transition-speed: 0.6s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden; /* Evita scrollbars del body, el iframe manejará su propio scroll */
+            background-color: var(--bg-color);
+        }
+
+        /* === CONTENEDOR DEL IFRAME === */
+        .contenedor-full {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+        }
+
+        .contenedor-full iframe {
+            width: 100%;
+            height: 100%;
+            border: none; /* Elimina el borde por defecto */
+        }
+
+        /* === PANTALLA DE CARGA (LOADER) === */
+        #pantalla-carga {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Asegura que esté por encima del iframe */
+            transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+        }
+
+        /* Clase para ocultar suavemente el loader */
+        #pantalla-carga.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none; /* Evita interacciones mientras se desvanece */
+        }
+
+        /* === ANIMACIÓN DEL BARCO === */
+        .oceano {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px dashed rgba(59, 130, 246, 0.4); /* Ruta circular simulada */
+            position: relative;
+            animation: navegar 4s linear infinite;
+            margin-bottom: 40px;
+        }
+
+        .barco {
+            position: absolute;
+            top: -18px; /* Ajustado al borde superior del círculo */
+            left: 50%;
+            /* Centrado y rotado para que "mire" hacia adelante en la ruta circular (sentido horario) */
+            transform: translateX(-50%) rotate(90deg);
+            animation: oleaje 1s ease-in-out infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.5));
+        }
+
+        .texto-carga {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            animation: pulso 1.5s ease-in-out infinite;
+        }
+
+        /* Keyframes para el movimiento circular (hace rotar la ruta) */
+        @keyframes navegar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Keyframes para el balanceo del barco (sube/baja y se inclina con las "olas") */
+        @keyframes oleaje {
+            0% { margin-top: -4px; transform: translateX(-50%) rotate(80deg); }
+            100% { margin-top: 4px; transform: translateX(-50%) rotate(100deg); }
+        }
+
+        /* Keyframes para el efecto de parpadeo del texto */
+        @keyframes pulso {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de carga (Loader) -->
+    <div id="pantalla-carga">
+        <div class="oceano">
+            <div class="barco">
+                <!-- Icono SVG de un velero -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="var(--primary-color)" stroke="var(--text-color)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/>
+                    <path d="M21 14 10 2 3 14h18Z"/>
+                    <path d="M10 2v16"/>
+                </svg>
+            </div>
+        </div>
+        <div class="texto-carga">Navegando hacia el contenido...</div>
+    </div>
+
+    <!-- Contenedor Principal del Iframe -->
+    <div class="contenedor-full">
+        <!-- Reemplaza el src con tu URL real. He puesto wikipedia como ejemplo seguro que permite iframes -->
+        <iframe 
+            id="mi-iframe"
+            src="https://script.google.com/macros/s/AKfycbyzlpwM67FEcSNW-XCF2hLzM6oRmGSAIfWXMKhwEPToMYO3uIo7Fechqdx1F1aMS7Dv7A/exec" 
+            allow="geolocation; microphone; camera; clipboard-write"
+            title="Contenido Principal de la Aplicación">
+        </iframe>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const iframe = document.getElementById('mi-iframe');
+            const pantallaCarga = document.getElementById('pantalla-carga');
+
+            // Función para ocultar el loader
+            const ocultarLoader = () => {
+                pantallaCarga.classList.add('oculto');
+                console.log('Iframe cargado exitosamente.');
+            };
+
+            // Escuchar el evento 'load' del iframe
+            iframe.addEventListener('load', ocultarLoader);
+
+            // TÁCTICA EXPERTA: Fallback de seguridad.
+            // Si el iframe falla al cargar o tarda demasiado (ej. 15 segundos),
+            // ocultamos el loader de todos modos para que el usuario no se quede bloqueado.
+            const timeoutSeguridad = setTimeout(() => {
+                if (!pantallaCarga.classList.contains('oculto')) {
+                    console.warn('Tiempo de espera agotado. Forzando la visualización.');
+                    ocultarLoader();
+                }
+            }, 15000); // 15,000 milisegundos = 15 segundos
+        });
+    </script>
+</body>
+</html>
